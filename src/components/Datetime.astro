@@ -12,6 +12,7 @@ dayjs.extend(timezone);
 type Props = {
   class?: string;
   size?: "sm" | "lg";
+  compact?: boolean;
   pubDatetime: string | Date;
   timezone?: string;
   modDatetime?: string | Date | null;
@@ -21,6 +22,7 @@ const {
   pubDatetime,
   modDatetime,
   size = "sm",
+  compact = false,
   class: className = "",
   timezone: postTimezone,
 } = Astro.props;
@@ -33,18 +35,13 @@ const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
   postTimezone ?? config.site.timezone
 );
 
-const date = datetime.format("D MMM, YYYY");
+const date = datetime.format("MMM D, YYYY");
 ---
 
 <div
   class:list={["text-muted-foreground flex items-center gap-x-2", className]}
 >
-  <IconCalendar
-    class:list={[
-      "inline-block size-6 min-w-5.5",
-      { "scale-90": size === "sm" },
-    ]}
-  />
+  {!compact && <IconCalendar class="inline-block size-5" aria-hidden="true" />}
   {
     isModified && (
       <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
@@ -53,7 +50,7 @@ const date = datetime.format("D MMM, YYYY");
     )
   }
   <time
-    class:list={["text-sm", { "sm:text-base": size === "lg" }]}
+    class:list={{ "text-sm": !compact, "sm:text-base": size === "lg" }}
     datetime={datetime.toISOString()}
   >
     {date}

@@ -28,8 +28,12 @@
   @apply max-w-app mx-auto w-full px-4;
 }
 
+@utility site-layout {
+  @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+}
+
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply text-accent underline decoration-2 underline-offset-8;
 }
 
 :target {

@@ -1,0 +1,42 @@
+---
+title: "How a braille “hello” becomes a 3D print"
+pubDatetime: 2026-12-12T15:00:00-05:00
+description: "Decode the robot’s greeting one letter at a time, then follow the dots through NeuroMatrix3D to a printable model."
+tags: [Python, 3D printing]
+thumbnail: ../../assets/images/braille-printer.svg
+---
+
+import BrailleGreeting from "@/components/BrailleGreeting.astro";
+
+The robot on my [GitHub profile](https://github.com/B-X-Y) says **⠓⠑⠇⠇⠕**. The easiest place to start reading it is right in the middle. Two identical columns of three dots give away the double **l** in “hello.”
+
+That little speech bubble also explains a useful part of [NeuroMatrix3D](https://github.com/B-X-Y/NeuroMatrix3D). Once the text has been translated, how does a 3D printer know where to put the bumps?
+
+## Read a cell
+
+Each letter in this greeting occupies one braille cell. Number the positions **1, 2, 3** down the left side and **4, 5, 6** down the right. Choose a letter below to see its raised dots.
+
+<BrailleGreeting />
+
+Compare **h** and **e**. Both use dots 1 and 5. Adding dot 2 turns the **e** into an **h**. That’s a single extra bump on the printed surface.
+
+## From a character to six bits
+
+The [Unicode braille chart](https://www.unicode.org/Public/UCD/latest/charts/nameslist/2800/) starts with the blank pattern at `U+2800`. The pattern for **l** is `U+2807`. Subtract the first value from the second and you get 7, or `000111` in binary.
+
+The lowest bit stands for dot 1. Reading from that end gives three raised dots followed by three empty positions. Here’s the calculation in Python.
+
+```python
+cell = "⠇"
+mask = ord(cell) - 0x2800
+dots = [(mask >> i) & 1 for i in range(6)]
+print(dots)  # [1, 1, 1, 0, 0, 0]
+```
+
+## Where translation ends and geometry begins
+
+I used one cell per letter in the greeting so you can spot the repeated **l**. The Flask app handles whole sentences, where a contraction can stand for several letters. It first passes the text through liblouis using the contracted Unified English Braille table.
+
+The [Python code](https://github.com/B-X-Y/NeuroMatrix3D/blob/main/matrix_pipeline.py) converts each resulting cell to six values like the ones above. The [OpenSCAD model](https://github.com/B-X-Y/NeuroMatrix3D/blob/main/matrix_generator.scad) then places a rounded bump at each active position on the base and exports the result as an STL file.
+
+This split makes it possible to experiment with a print. If the dots are too close together, adjust the spacing and generate another model. The two **l** cells still have the same six bits.

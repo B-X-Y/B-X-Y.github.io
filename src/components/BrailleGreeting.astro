@@ -1,0 +1,66 @@
+---
+const cells = [..."⠓⠑⠇⠇⠕"].map((cell, index) => {
+  const code = cell.charCodeAt(0);
+  const mask = code - 0x2800;
+  const dots = Array.from({ length: 6 }, (_, i) => (mask >> i) & 1);
+  const raised = dots.flatMap((dot, i) => (dot ? [i + 1] : [])).join(", ");
+  return {
+    letter: "hello"[index],
+    codepoint: "U+" + code.toString(16).toUpperCase(),
+    dots,
+    raised,
+  };
+});
+---
+
+<fieldset
+  class="not-prose my-7 grid grid-cols-5 gap-2 rounded-xl border p-3 sm:gap-3 sm:p-5"
+>
+  <legend class="sr-only">Explore the braille cells in “hello”</legend>
+  {
+    cells.map(({ letter, codepoint, dots, raised }, i) => (
+      <>
+        <label class="cursor-pointer" style={{ gridColumn: i + 1 }}>
+          <input
+            class="peer sr-only"
+            type="radio"
+            name="braille-cell"
+            checked={i === 0}
+            aria-label={`${letter}, dots ${raised}, ${codepoint}`}
+          />
+          <span class="peer-checked:border-accent peer-checked:bg-muted hover:bg-muted/50 peer-focus-visible:outline-accent flex flex-col items-center gap-2 rounded-lg border py-3 font-mono text-lg font-semibold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+            <span
+              aria-hidden="true"
+              class="grid grid-flow-col grid-rows-3 gap-1.5 sm:gap-2"
+            >
+              {dots.map(dot => (
+                <span
+                  class:list={[
+                    "size-3 rounded-full sm:size-4",
+                    dot ? "bg-accent" : "border-muted-foreground/50 border",
+                  ]}
+                />
+              ))}
+            </span>
+            {letter}
+          </span>
+        </label>
+        <div class="result col-span-full row-start-2 flex flex-wrap justify-center gap-x-5 gap-y-1 pt-2 font-mono text-sm">
+          <span class="text-accent font-bold">{codepoint}</span>
+          <span>Dots {raised}</span>
+          <span>[{dots.join(", ")}]</span>
+        </div>
+      </>
+    ))
+  }
+</fieldset>
+
+<style>
+  label {
+    grid-row: 1;
+  }
+
+  label:not(:has(:checked)) + .result {
+    display: none;
+  }
+</style>

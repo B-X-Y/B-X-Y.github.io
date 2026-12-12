@@ -1,0 +1,60 @@
+---
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import { useTranslations } from "@/i18n";
+import { getAssetPath } from "@/utils/withBase";
+
+const t = useTranslations(Astro.currentLocale);
+const projects = [
+  {
+    name: "Unlost",
+    href: "https://unlost.dev/",
+    icon: "unlost.svg",
+    description:
+      "Check photo backups for missing, truncated or corrupted files before formatting a memory card. Works offline on desktop and in the terminal.",
+    tools: ["Rust", "Tauri"],
+  },
+  {
+    name: "NeuroMatrix3D",
+    href: "https://github.com/B-X-Y/NeuroMatrix3D",
+    icon: "neuromatrix3d.svg",
+    description:
+      "Turn text into contracted English braille. Preview the dots, adjust the spacing and download an STL file for 3D printing.",
+    tools: ["Python", "Flask", "OpenSCAD"],
+  },
+];
+---
+
+<section id="projects" class="mt-5 mb-14 sm:mt-7">
+  <h2 class="mb-5 text-2xl font-bold tracking-tight sm:text-[1.7rem]">
+    {t.nav.projects}
+  </h2>
+  <ul class="grid gap-5 md:grid-cols-2">
+    {
+      projects.map(({ name, href, icon, description, tools }) => (
+        <li>
+          <a
+            href={href}
+            class="group hover:border-accent flex h-full flex-col rounded-xl border p-5 transition-colors sm:p-6"
+          >
+            <div class="flex items-center gap-3">
+              <img src={getAssetPath(icon)} width="36" height="36" alt="" />
+              <h3 class="group-hover:text-accent text-xl font-semibold">
+                {name}
+              </h3>
+              <IconArrowRight
+                aria-hidden="true"
+                class="text-muted-foreground group-hover:text-accent ms-auto size-5 -rotate-45"
+              />
+            </div>
+            <p class="text-muted-foreground mt-3 mb-5 leading-relaxed">
+              {description}
+            </p>
+            <span class="text-accent mt-auto font-mono text-sm">
+              {tools.join(" · ")}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

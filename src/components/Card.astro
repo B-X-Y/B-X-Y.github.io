@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
@@ -9,23 +10,46 @@ type Props = {
 } & CollectionEntry<"posts">;
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
-
-const { title, description, ...props } = data;
+const { title, description, thumbnail, tags } = data;
 ---
 
-<li class="my-6">
+<li class="py-5 sm:py-6">
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
+    class="group flex items-center gap-4 sm:gap-6"
   >
-    <Heading transition:name={toTransitionName(title)}>
-      {title}
-    </Heading>
+    {
+      thumbnail && (
+        <Image
+          src={thumbnail}
+          alt=""
+          class:list={[
+            "w-32 shrink-0 rounded-xl max-sm:hidden",
+            { "lg:w-44": Heading === "h3" },
+          ]}
+        />
+      )
+    }
+    <div>
+      <div
+        class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs sm:text-sm"
+      >
+        <Datetime {...data} compact />
+        <span class="text-accent border-s ps-3"
+          >{tags.slice(0, 2).join(" · ")}</span
+        >
+      </div>
+      <Heading
+        class="group-hover:text-accent mt-1.5 text-xl leading-tight font-semibold tracking-tight text-balance sm:text-[1.4rem]"
+        transition:name={toTransitionName(title)}
+      >
+        {title}
+      </Heading>
+      <p
+        class="text-muted-foreground mt-1.5 max-w-prose leading-relaxed text-pretty"
+      >
+        {description}
+      </p>
+    </div>
   </a>
-  <Datetime {...props} />
-  <p>{description}</p>
 </li>

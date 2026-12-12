@@ -2,12 +2,13 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://B-X-Y.com/",
-    title: "David",
-    description: "Personal website of David featuring projects, experience, and writings on software engineering, AI, and technology.",
+    url: "https://b-x-y.com/",
+    title: "B-X-Y",
+    description:
+      "I write about building Unlost in Rust, turning braille into 3D prints with Python, and studying algorithms in C++.",
     author: "David",
     profile: "https://github.com/B-X-Y",
-    ogImage: "default-og.jpg",
+    ogImage: "og.png",
     lang: "en",
     timezone: "America/New_York",
     dir: "ltr",
@@ -28,6 +29,10 @@ export default defineAstroPaperConfig({
     search: "pagefind",
   },
   socials: [
-    { name: "github",   url: "https://github.com/B-X-Y" },
+    {
+      name: "github",
+      url: "https://github.com/B-X-Y",
+      linkTitle: "David on GitHub",
+    },
   ],
 });

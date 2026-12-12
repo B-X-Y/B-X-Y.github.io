@@ -1,37 +1,24 @@
 ---
 title: "About"
-description: "A bit about me and this blog."
+description: "I’m David, also known as B-X-Y. I build tools for photographers and tactile reading, study algorithms and contribute to OI Wiki."
 ---
 
-AstroPaper is a minimal, accessible and SEO-friendly blog theme built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/).
+I’m David, or [B-X-Y on GitHub](https://github.com/B-X-Y). I write desktop apps in Rust and web tools in Python. I use C++ for competitive programming, contribute to [OI Wiki](https://github.com/OI-wiki/OI-wiki/pulls?q=is%3Apr+is%3Amerged+author%3AB-X-Y), and I’m learning Java.
 
-![Astro Paper](@/assets/images/astropaper-og.jpg)
+## Two tools I’ve built
 
-AstroPaper provides a solid foundation for blogs, or even portfolios\_ with full markdown support, built-in dark mode, and a clean layout that works out-of-the-box.
+I built [Unlost](https://unlost.dev/) for the moment after a photographer copies a memory card and before they format it. The desktop app and the [command-line tool](https://github.com/B-X-Y/unlost) share a Rust engine that compares the originals with each backup, even when you’re offline.
 
-The blog posts in this theme also serve as guides, docs or example articles\_ making AstroPaper a flexible starting point for your next content-driven site.
+[NeuroMatrix3D](https://github.com/B-X-Y/NeuroMatrix3D) turns a sentence into a piece of braille you can print. It uses liblouis to translate the text, then OpenSCAD to give each raised dot a shape.
 
-## Features
+## On my workbench
 
-AstroPaper comes with a set of useful features that make content publishing easy and effective:
+- **Memoryscape** turns photos into floating 3D islands you can visit from a globe.
+- **Games.** I’m prototyping maps and exploration for a single-player open-world game and building a Minecraft mod for in-game bots.
+- **Linux research.** I’m studying the traces Perfctl leaves on servers and looking for patterns in the timing of SSH sessions recorded by a Cowrie honeypot.
 
-- SEO-friendly
-- Fast performance
-- Light & dark mode
-- Highly customizable
-- Organizable blog posts
-- Responsive & accessible
-- Static search with [PageFind](https://pagefind.app/)
-- Automatic social image generation
+## What’s the robot saying?
 
-and so much more.
+![A pixel robot floating over the city with a braille speech bubble.](/skyline.svg)
 
-## Show your support
-
-If you like [AstroPaper](https://github.com/satnaing/astro-paper), consider giving it a star ⭐️.
-
-Found a bug 🐛 or have an improvement ✨ in mind? Feel free to open an [issue](https://github.com/satnaing/astro-paper/issues), submit a [pull request](https://github.com/satnaing/astro-paper/pulls) or start a [discussion](https://github.com/satnaing/astro-paper/discussions).
-
-If you find this theme helpful, you can also [sponsor me on GitHub](https://github.com/sponsors/satnaing) or [buy me a coffee](https://buymeacoffee.com/satnaing) to show your support — every penny counts.
-
-Kyay zuu! 🙏🏼
+The robot on my [GitHub profile](https://github.com/B-X-Y) says **⠓⠑⠇⠇⠕**. Look for the two identical columns in the middle. They’re the double **l** in “hello.” You can [try each letter](/posts/braille-to-stl/) to see how the dots work.
