@@ -23,6 +23,7 @@
       <stop offset="1" stop-color="#ffbca9" stop-opacity="0"/>
     </radialGradient>
     <path id="star" d="M0-3h1v3h2v1H1v3H0V1h-2V0h2z"/>
+    <rect id="braille-dot" x="-2" y="-2" width="4" height="4"/>
     <pattern id="windows" width="8" height="10" patternUnits="userSpaceOnUse">
       <path fill="#6968ae" d="M1 0h2v2H1zM5 5h2v2H5z"/>
       <path fill="#e595ac" d="M5 0h2v2H5z"/>
@@ -87,12 +88,12 @@
       <path fill="#222149" d="M4-2h96v4h4v32h-4v4H14v4H8v4H-2v-8h4v-4h-4V2h6z"/>
       <path fill="#d0d9fb" d="M5 0h94v4h3v28h-4v4H12v4H6v4H0v-4h4v-8H0V4h5z"/>
       <path fill="#fff9ee" d="M5 0h93v4h4v25h-4v4H12v4H6v4H4v-9H0V4h5z"/>
-      <g shape-rendering="geometricPrecision" fill="#292650" transform="translate(12 10)">
-        <circle r="2.5"/><circle cy="7" r="2.5"/><circle cx="7" cy="7" r="2.5"/>
-        <circle cx="18" r="2.5"/><circle cx="25" cy="7" r="2.5"/>
-        <circle cx="36" r="2.5"/><circle cx="36" cy="7" r="2.5"/><circle cx="36" cy="14" r="2.5"/>
-        <circle cx="54" r="2.5"/><circle cx="54" cy="7" r="2.5"/><circle cx="54" cy="14" r="2.5"/>
-        <circle cx="72" r="2.5"/><circle cx="72" cy="14" r="2.5"/><circle cx="79" cy="7" r="2.5"/>
+      <g fill="#292650" transform="translate(12 10)">
+        <use xlink:href="#braille-dot"/><use xlink:href="#braille-dot" y="7"/><use xlink:href="#braille-dot" x="7" y="7"/>
+        <use xlink:href="#braille-dot" x="18"/><use xlink:href="#braille-dot" x="25" y="7"/>
+        <use xlink:href="#braille-dot" x="36"/><use xlink:href="#braille-dot" x="36" y="7"/><use xlink:href="#braille-dot" x="36" y="14"/>
+        <use xlink:href="#braille-dot" x="54"/><use xlink:href="#braille-dot" x="54" y="7"/><use xlink:href="#braille-dot" x="54" y="14"/>
+        <use xlink:href="#braille-dot" x="72"/><use xlink:href="#braille-dot" x="72" y="14"/><use xlink:href="#braille-dot" x="79" y="7"/>
       </g>
     </g>
   </g>
